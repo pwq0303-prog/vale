@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 バレンタイン完全攻略ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .screen {
+        display: none;
+    }
+
+    .screen.active {
+        display: block;
+    }
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 25px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .header h1 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .header p {
+        font-size: 13px;
+        opacity: 0.95;
+        line-height: 1.5;
+    }
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    .menu-grid {
+        display: grid;
+        gap: 15px;
+    }
+
+    .menu-item {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        border: none;
+        border-radius: 15px;
+        padding: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+    }
+
+    .menu-item:active {
+        transform: scale(0.98);
+    }
+
+    .menu-item .icon {
+        font-size: 36px;
+    }
+
+    .menu-item .title {
+        font-size: 17px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .menu-item .description {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border: none;
+        padding: 16px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        width: 100%;
+        display: block;
+        margin: 15px 0;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+        color: #666;
+        font-size: 14px;
+        padding: 12px 25px;
+    }
+
+    .intro-text {
+        text-align: center;
+        margin-bottom: 25px;
+        line-height: 1.7;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .question-text {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .answer-option {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        border: 2px solid transparent;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #333;
+    }
+
+    .answer-option:active {
+        transform: scale(0.98);
+        border-color: #f5576c;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.3s;
+    }
+
+    .question-number {
+        color: #f5576c;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .result-emoji {
+        font-size: 60px;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .result-type {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 18px;
+        border-radius: 15px;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .result-box {
+        background: #f9f9f9;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .result-box h3 {
+        color: #f5576c;
+        margin-bottom: 12px;
+        font-size: 16px;
+    }
+
+    .result-box ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .result-box li {
+        padding: 6px 0 6px 22px;
+        position: relative;
+        font-size: 14px;
+    }
+
+    .result-box li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #f5576c;
+        font-weight: bold;
+    }
+
+    .recommendation-box {
+        background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    .recommendation-box h3 {
+        color: #2d6a4f;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .recommendation-box p {
+        color: #2d6a4f;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .template-quote {
+        background: white;
+        padding: 14px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border-left: 4px solid #2d6a4f;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <!-- メインメニュー -->
+        <div class="screen active" id="main-menu">
+            <div class="card">
+                <div class="header">
+                    <h1>💕 バレンタイン完全攻略</h1>
+                    <p>重くならない、ちょうどいい距離感の伝え方</p>
+                </div>
+                <div class="content">
+                    <div class="menu-grid">
+                        <button class="menu-item" onclick="goToQuizStart()">
+                            <div class="icon">🔮</div>
+                            <div>
+                                <div class="title">恋愛タイプ診断</div>
+                                <div class="description">7問であなたにぴったりな伝え方</div>
+                            </div>
+                        </button>
+                        <button class="menu-item" onclick="alert('テンプレート機能は準備中です')">
+                            <div class="icon">📚</div>
+                            <div>
+                                <div class="title">全テンプレート集</div>
+                                <div class="description">使えるテンプレート</div>
+                            </div>
+                        </button>
+                        <button class="menu-item" onclick="alert('ガイド機能は準備中です')">
+                            <div class="icon">🎁</div>
+                            <div>
+                                <div class="title">直前準備ガイド</div>
+                                <div class="description">チェックリスト・予算・場所</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+```
+    <!-- 診断スタート画面 -->
+    <div class="screen" id="quiz-start">
+        <div class="card">
+            <div class="header">
+                <h1>💕 恋愛タイプ診断</h1>
+                <p>あなたにぴったりなバレンタインの伝え方</p>
+            </div>
+            <div class="content">
+                <div class="intro-text">
+                    <p>7つの質問で、あなたの恋愛タイプと<br>最適なアプローチ方法を診断します✨</p>
+                    <p style="margin-top: 12px;">所要時間：約2分</p>
+                </div>
+                <button class="btn" onclick="startQuiz()">診断スタート 🎀</button>
+                <button class="btn btn-back" onclick="goToMenu()">← メニューに戻る</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 診断質問画面 -->
+    <div class="screen" id="quiz-question">
+        <div class="card">
+            <div class="header">
+                <h1>💕 恋愛タイプ診断</h1>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+                <div class="question-number" id="qnum"></div>
+                <div class="question-text" id="qtext"></div>
+                <div id="answers"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 診断結果画面 -->
+    <div class="screen" id="quiz-result">
+        <div class="card">
+            <div class="header">
+                <h1>💕 診断結果</h1>
+            </div>
+            <div class="content">
+                <div class="result-emoji" id="r-emoji"></div>
+                <div class="result-type" id="r-type"></div>
+                <div class="result-box" id="r-desc"></div>
+                <div class="recommendation-box" id="r-rec"></div>
+                <button class="btn" onclick="goToQuizStart()">🔄 もう一度診断する</button>
+                <button class="btn btn-back" onclick="goToMenu()">← メニューに戻る</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "普段の恋愛スタイルは？",
+            a: [
+                { text: "じっくり考えて慎重に行動する", type: "A" },
+                { text: "直感を信じて素直に行動する", type: "B" },
+                { text: "さりげなく、でも確実にアプローチ", type: "C" },
+                { text: "友達として仲良くなってから", type: "D" }
+            ]
+        },
+        {
+            q: "彼との関係性は？",
+            a: [
+                { text: "付き合って間もない（3ヶ月未満）", type: "C" },
+                { text: "3ヶ月〜1年くらい", type: "B" },
+                { text: "1年以上の長い関係", type: "A" },
+                { text: "まだ友達関係", type: "D" }
+            ]
+        },
+        {
+            q: "愛情表現について、あなたは？",
+            a: [
+                { text: "言葉でしっかり伝えたい", type: "B" },
+                { text: "行動で示すことが多い", type: "A" },
+                { tex
